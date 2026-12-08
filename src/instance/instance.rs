@@ -12,6 +12,7 @@ use crate::player::{Player, PlayerFlags};
 use crate::utils::hashing::verify_password;
 
 use super::{
+    chat::ChatChannels,
     entities::{Entity, InstanceEntities},
     flags::InstanceFlags,
     user_moderated::UserModerated,
@@ -73,6 +74,8 @@ pub struct Instance {
     /// Hearing control map: (listener_id, speaker_id, channel_id) → can_hear.
     /// When empty, all players can hear all others. When a key exists, its value is authoritative.
     pub hearing_map: HashMap<(u32, u32, u32), bool>,
+    /// Chat channels of the instance, with the messages still editable or removable.
+    pub chat: ChatChannels,
     /// Counter for custom view-group IDs (starts at `u32::from(u16::MAX) + 1`).
     next_view_group_id: u32,
     /// Duration of the last tick in milliseconds (for load balancing).
@@ -167,6 +170,7 @@ impl Instance {
             next_ownership_request: 1,
             ownership_ticking: false,
             hearing_map: HashMap::new(),
+            chat: ChatChannels::new(),
             next_view_group_id: u32::from(u16::MAX) + 1,
             last_tick_duration: 0.0,
             effective_tps: None,

@@ -1,5 +1,6 @@
 #![allow(clippy::module_inception, dead_code)]
 
+pub mod chat;
 pub mod entities;
 pub mod flags;
 pub mod instance;
