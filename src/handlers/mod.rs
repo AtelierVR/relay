@@ -1,5 +1,7 @@
 pub mod auth;
 pub mod avatar_changed;
+pub mod chat;
+pub mod chat_channel;
 pub mod context;
 pub mod custom;
 pub mod disconnect;

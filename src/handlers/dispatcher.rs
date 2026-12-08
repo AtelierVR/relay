@@ -9,9 +9,9 @@ use tracing::{debug, warn};
 use crate::proto::packet_type::PacketType;
 
 use super::{
-    auth, avatar_changed, custom, disconnect, enter, entities, event, handshake, latency, message,
-    packet::Packet, player_update, properties, quit, reliable, server_config, sessions, stream,
-    teleport, transform, traveling,
+    auth, avatar_changed, chat, custom, disconnect, enter, entities, event, handshake, latency,
+    message, packet::Packet, player_update, properties, quit, reliable, server_config, sessions,
+    stream, teleport, transform, traveling,
 };
 
 /// Packets that should not be logged (too frequent or low-value)
@@ -59,6 +59,7 @@ pub async fn dispatch(packet: Packet) {
         PacketType::Event => event::handle(packet).await,
         PacketType::Entities => entities::handle(packet).await,
         PacketType::Message => message::handle(packet).await,
+        PacketType::Chat => chat::handle(packet).await,
 
         // ── Datagram packets ──────────────────────────────────────────────
         PacketType::Transform => transform::handle(packet).await,
