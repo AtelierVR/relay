@@ -177,6 +177,9 @@ pub async fn handle(mut packet: Packet) {
         inst.remove_player(self_player_id);
     }
 
+    // The chat channels lose the player: its channels change hands, or disappear.
+    super::chat_channel::on_player_left(state, &inst_arc, iid, self_player_id);
+
     // The entities it owned fall back to the instance master.
     super::entities::reassign_ownership(state, iid);
     broadcast_master(state, iid, &inst_arc);
@@ -264,6 +267,9 @@ pub fn leave_all_instances(state: &AppState, client_id: u16) {
         }
 
         inst_arc.write().remove_player(player_id);
+
+        // The chat channels lose the player: its channels change hands, or disappear.
+        super::chat_channel::on_player_left(state, &inst_arc, iid, player_id);
 
         // The entities it owned fall back to the instance master.
         super::entities::reassign_ownership(state, iid);
