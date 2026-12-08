@@ -30,6 +30,7 @@ pub enum PacketType {
     Event = 0x15,
     Entities = 0x16,
     Transfer = 0x17,
+    Chat = 0x18,
 }
 
 impl TryFrom<u8> for PacketType {
@@ -61,6 +62,7 @@ impl TryFrom<u8> for PacketType {
             0x15 => Ok(Self::Event),
             0x16 => Ok(Self::Entities),
             0x17 => Ok(Self::Transfer),
+            0x18 => Ok(Self::Chat),
             other => Err(other),
         }
     }
